@@ -13,6 +13,8 @@ kotlinxBenchmark = "0.5.0"
 androidxTestRunner = "1.7.0"
 
 rustLang = "0.3.5"
+bytes = "0.2.5"
+http = "0.3.1"
 
 [plugins]
 android-kotlin-multiplatform-library = { id = "com.android.kotlin.multiplatform.library", version.ref = "androidKmp" }
@@ -35,11 +37,16 @@ kotlinx-benchmark-runtime = { module = "org.jetbrains.kotlinx:kotlinx-benchmark-
 androidx-test-runner = { module = "androidx.test:runner", version.ref = "androidxTestRunner" }
 
 rust-lang-kotlin = { module = "io.github.kotlinmania:rust-lang-kotlin", version.ref = "rustLang" }
+bytes-kotlin = { module = "io.github.kotlinmania:bytes-kotlin", version.ref = "bytes" }
+http-kotlin = { module = "io.github.kotlinmania:http-kotlin", version.ref = "http" }
 
 [bundles]
 http-body-commonMain = [
   "kotlinx-coroutines-core",
   "collections-immutable",
+  "bytes-kotlin",
+  "http-kotlin",
+  "rust-lang-kotlin",
 ]
 rust-lang-commonMain = [
   "rust-lang-kotlin",
