@@ -1,13 +1,13 @@
 // port-lint: tests tests/is_end_stream.rs
-package io.github.kotlinmania.httpbody.isendstream
+package io.github.kotlinmania.httpbody.tests.isendstream
 
 import io.github.kotlinmania.httpbody.Body
-import io.github.kotlinmania.httpbody.Frame
+import io.github.kotlinmania.httpbody.frame.Frame
+import io.github.kotlinmania.httpbody.sizehint.SizeHint
 import io.github.kotlinmania.rustlang.alloc.alloc.Global
 import io.github.kotlinmania.rustlang.alloc.vec.Vec
 import io.github.kotlinmania.rustlang.core.clone.clone
 import io.github.kotlinmania.rustlang.core.io.cursor.Cursor
-import io.github.kotlinmania.rustlang.core.io.sizehint.SizeHint
 import io.github.kotlinmania.rustlang.core.pin.Pin
 import io.github.kotlinmania.rustlang.core.result.Result
 import io.github.kotlinmania.rustlang.core.task.poll.Poll
@@ -17,14 +17,14 @@ public typealias Data = Cursor<Vec<UByte, Global>>
 
 public typealias Error = Unit
 
-public open class Mock(
-    internal var sizeHint: SizeHint,
-) : Body {
-    public open fun pollFrame(cx: Context): Poll<Result<Frame<Cursor<Vec<UByte, Global>>>, Unit>?> = Poll.Ready(null)
+public open class Mock(internal var sizeHint: SizeHint) : Body {
+    public open fun pollFrame(cx: Context): Poll<Result<Frame<Cursor<Vec<UByte, Global>>>, Unit>?> {
+        return Poll.Ready(null)
+    }
 
-    public open fun sizeHint(): SizeHint = this.sizeHint
-
-    public companion object
+    public open fun sizeHint(): SizeHint {
+        return this.sizeHint
+    }
 }
 
 public class IsEndStreamTests {
@@ -43,14 +43,14 @@ public class IsEndStreamTests {
                 val upper1 = upper
                 sizeHint.setUpper(upper1)
             }
-            val mock = Mock(sizeHint = sizeHint)
+            var mock = Mock(sizeHint = sizeHint)
             check(isEndStream == Pin.new(mock).isEndStream())
         }
     }
 
     @kotlin.test.Test
     public fun isEndStreamDefaultFalse() {
-        val mock = Mock(sizeHint = SizeHint.default())
+        var mock = Mock(sizeHint = SizeHint.default())
         check(!Pin.new(mock).isEndStream()) { "size_hint = ${mock.sizeHint.clone()}" }
     }
 }
