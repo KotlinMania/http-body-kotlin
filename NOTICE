@@ -1,0 +1,7 @@
+http-body-kotlin
+
+This Kotlin Multiplatform port takes the upstream Rust crate files from:
+  https://github.com/hyperium/http-body
+
+Upstream files mirrored here:
+  LICENSE - copied unchanged from the upstream http-body 1.1.0 crate.
